@@ -65,3 +65,59 @@ function onCreateClick() {
 }
 
 document.addEventListener('DOMContentLoaded', renderCreation);
+
+const scenes = {
+  start: {
+    text: 'Вы стоите у входа в старое подземелье. Из темноты тянет холодом.',
+    actions: [
+      { text: 'Войти в подземелье', next: 'hall' }
+    ]
+  },
+  hall: {
+    text: 'Просторный зал. Слева тёмный коридор, справа лестница вниз.',
+    actions: [
+      { text: 'Пойти по коридору', next: 'corridor' },
+      { text: 'Спуститься по лестнице', next: 'cellar' },
+      { text: 'Выйти наружу', next: 'start' }
+    ]
+  },
+  corridor: {
+    text: 'Коридор заканчивается тупиком. В стене видна глубокая трещина.',
+    actions: [
+      { text: 'Вернуться в зал', next: 'hall' }
+    ]
+  },
+  cellar: {
+    text: 'В подвале пахнет сыростью. Впереди слабый свет.',
+    actions: [
+      { text: 'Вернуться в зал', next: 'hall' }
+    ]
+  }
+};
+
+function renderScene(sceneId) {
+  const scene = scenes[sceneId];
+  const screen = document.getElementById('screen');
+  screen.innerHTML = '<p>' + scene.text + '</p><div class="actions"></div>';
+  const box = screen.querySelector('.actions');
+  scene.actions.forEach(function (action, index) {
+    const btn = document.createElement('button');
+    btn.textContent = (index + 1) + '. ' + action.text;
+    btn.addEventListener('click', function () {
+      onAction(action);
+    });
+    box.appendChild(btn);
+  });
+}
+
+function onAction(action) {
+  if (action.battle) {
+    startBattle(action);
+  } else {
+    renderScene(action.next);
+  }
+}
+
+document.addEventListener('character-created', function () {
+  renderScene('start');
+});
