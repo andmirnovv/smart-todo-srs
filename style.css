@@ -37,3 +37,9 @@ button {
 .error {
   color: #c00;
 }
+
+.actions button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
