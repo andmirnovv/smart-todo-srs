@@ -1,0 +1,52 @@
+@startuml Use_Case_Diagram
+title Хроники подземелья — диаграмма вариантов использования
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #F5F0E6
+  BorderColor #6B4E2E
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #6B4E2E
+}
+left to right direction
+
+actor "Игрок" as Player
+
+rectangle "Хроники подземелья" {
+  usecase "Создание персонажа" as CreateChar
+  usecase "Выбор класса\n(воин, маг, разбойник)" as ChooseClass
+  usecase "Валидация имени" as ValidateName
+  usecase "Просмотр характеристик\nперсонажа (HUD)" as ViewHud
+
+  usecase "Выбор действия в сцене" as ChooseAction
+  usecase "Переход в другую локацию" as Navigate
+  usecase "Бой с врагом" as FightEnemy
+  usecase "Атаковать" as Attack
+  usecase "Защищаться" as Defend
+  usecase "Получение опыта" as GainExp
+  usecase "Повышение уровня" as LevelUp
+  usecase "Начать игру заново" as Restart
+
+  ' Include
+  CreateChar ..> ChooseClass : <<include>>
+  CreateChar ..> ValidateName : <<include>>
+
+  ' Extend
+  Navigate ..> ChooseAction : <<extend>>
+  FightEnemy ..> ChooseAction : <<extend>>
+  Attack ..> FightEnemy : <<extend>>
+  Defend ..> FightEnemy : <<extend>>
+  GainExp ..> FightEnemy : <<extend>>\n(победа)
+  LevelUp ..> GainExp : <<extend>>\n(порог опыта)
+  Restart ..> FightEnemy : <<extend>>\n(поражение)
+}
+
+Player -- CreateChar
+Player -- ViewHud
+Player -- ChooseAction
+Player -- Attack
+Player -- Defend
+Player -- Restart
+@enduml

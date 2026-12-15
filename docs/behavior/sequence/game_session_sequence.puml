@@ -1,0 +1,59 @@
+@startuml Game_Session_Sequence
+title Сценарий 4: Типичная игровая сессия (комплексный процесс)
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "Игрок" as Player
+participant "Интерфейс\n(index.html, DOM)" as UI
+participant "Игровая логика\n(script.js)" as Game
+database "Состояние\n(player, battle)" as State
+
+== Создание персонажа ==
+Player -> UI: Открывает игру
+UI -> Game: DOMContentLoaded
+Game -> UI: renderCreation()
+Player -> UI: Вводит имя, выбирает класс
+UI -> Game: onCreateClick()
+Game -> State: player = createCharacter(name, classKey)
+Game -> UI: renderHud()
+Game -> UI: renderScene("start")
+UI --> Player: Показать вход в подземелье
+
+== Исследование подземелья ==
+loop Пока игрок исследует локации
+  Player -> UI: Выбирает действие
+  UI -> Game: onAction(action)
+  Game -> UI: renderScene(action.next)
+  UI --> Player: Описание локации и действия
+end
+note over Player, UI: Маршрут: start → hall → cellar
+
+== Бой ==
+Player -> UI: «Сразиться с гоблином» (подвал)
+UI -> Game: onAction(action)
+Game -> State: battle = startBattle(action)
+loop Ходы игрока и врага
+  Player -> UI: «Атаковать» или «Защищаться»
+  UI -> Game: playerTurn(kind)
+  Game -> State: Обновить HP врага
+  Game -> Game: enemyTurn()
+  Game -> State: Обновить HP игрока
+  Game -> UI: renderHud() / renderBattle()
+end
+
+== Итог ==
+alt Враг побеждён
+  Game -> State: player.exp += 50\n(при необходимости повышение уровня)
+  Game -> UI: renderHud()
+  Game -> UI: renderScene("treasure")
+  UI --> Player: «Победа!» и возможность\nвернуться в зал
+else HP игрока = 0
+  Game -> UI: loseBattle()
+  UI --> Player: «Игра окончена»
+  Player -> UI: Нажимает «Начать заново»
+  UI -> Game: location.reload()
+  Game -> UI: renderCreation()
+  UI --> Player: Снова форма создания персонажа
+end
+@enduml
