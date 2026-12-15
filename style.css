@@ -43,3 +43,11 @@ button {
   width: 100%;
   text-align: left;
 }
+
+.log {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 8px;
+  margin: 8px 0;
+  min-height: 60px;
+}

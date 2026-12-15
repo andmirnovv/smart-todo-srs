@@ -121,3 +121,100 @@ function onAction(action) {
 document.addEventListener('character-created', function () {
   renderScene('start');
 });
+
+const ENEMIES = {
+  goblin: { name: 'Гоблин', hp: 40, damage: 8, exp: 50 }
+};
+
+let battle = null;
+
+scenes.cellar.actions.push({ text: 'Сразиться с гоблином', battle: 'goblin', next: 'treasure' });
+scenes.treasure = {
+  text: 'Гоблин повержен! За его спиной стоит старый сундук. Победа!',
+  actions: [
+    { text: 'Вернуться в зал', next: 'hall' }
+  ]
+};
+
+function startBattle(action) {
+  const enemy = ENEMIES[action.battle];
+  battle = {
+    enemy: Object.assign({}, enemy),
+    next: action.next,
+    defending: false,
+    log: ['Появился враг: ' + enemy.name + '!']
+  };
+  renderBattle();
+}
+
+function renderBattle() {
+  const screen = document.getElementById('screen');
+  screen.innerHTML = `
+    <h2>Бой: ${battle.enemy.name} (HP ${Math.max(battle.enemy.hp, 0)})</h2>
+    <div class="log">${battle.log.slice(-4).join('<br>')}</div>
+    <div class="actions">
+      <button id="attackBtn">1. Атаковать</button>
+      <button id="defendBtn">2. Защищаться</button>
+    </div>`;
+  document.getElementById('attackBtn').addEventListener('click', function () {
+    playerTurn('attack');
+  });
+  document.getElementById('defendBtn').addEventListener('click', function () {
+    playerTurn('defend');
+  });
+}
+
+function playerTurn(kind) {
+  battle.defending = (kind === 'defend');
+  if (kind === 'attack') {
+    const dmg = player.strength + Math.floor(Math.random() * 5);
+    battle.enemy.hp -= dmg;
+    battle.log.push('Вы наносите ' + dmg + ' урона.');
+    if (battle.enemy.hp <= 0) {
+      winBattle();
+      return;
+    }
+  } else {
+    battle.log.push('Вы поднимаете щит.');
+  }
+  enemyTurn();
+}
+
+function enemyTurn() {
+  let dmg = battle.enemy.damage;
+  if (battle.defending) {
+    dmg = Math.floor(dmg / 2);
+  }
+  player.hp = Math.max(player.hp - dmg, 0);
+  battle.log.push(battle.enemy.name + ' наносит вам ' + dmg + ' урона.');
+  renderHud();
+  if (player.hp === 0) {
+    loseBattle();
+    return;
+  }
+  renderBattle();
+}
+
+function winBattle() {
+  player.exp += battle.enemy.exp;
+  if (player.exp >= player.level * 50) {
+    player.level += 1;
+    player.exp = 0;
+    player.maxHp += 10;
+    player.strength += 2;
+    player.hp = player.maxHp;
+  }
+  const next = battle.next;
+  battle = null;
+  renderHud();
+  renderScene(next);
+}
+
+function loseBattle() {
+  battle = null;
+  const screen = document.getElementById('screen');
+  screen.innerHTML = '<h2>Игра окончена</h2><p>Вы пали в бою.</p><button id="restartBtn">Начать заново</button>';
+  document.getElementById('restartBtn').addEventListener('click', function () {
+    location.reload();
+  });
+}
