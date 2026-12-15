@@ -1,0 +1,62 @@
+@startuml Battle_Sequence
+title Сценарий 3: Пошаговый бой с гоблином
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "Игрок" as Player
+participant "Интерфейс\n(index.html, DOM)" as UI
+participant "Игровая логика\n(script.js)" as Game
+database "Состояние\n(player, battle, ENEMIES)" as State
+
+Player -> UI: Нажимает «Сразиться с гоблином»
+UI -> Game: onAction(action)
+Game -> Game: startBattle(action)
+Game -> State: ENEMIES[action.battle]
+State --> Game: {name, hp: 40, damage: 8, exp: 50}
+Game -> State: battle = {enemy (копия), next, defending: false, log}
+Game -> UI: renderBattle()
+UI --> Player: Показать врага, HP врага,\nжурнал боя и кнопки «Атаковать» / «Защищаться»
+
+loop Пока и игрок, и враг живы
+  Player -> UI: Выбирает действие
+  UI -> Game: playerTurn(kind)
+  Game -> State: battle.defending = (kind == "defend")
+
+  alt Атаковать
+    Game -> Game: dmg = strength + random(0..4)
+    Game -> State: battle.enemy.hp -= dmg
+    Game -> State: log: «Вы наносите N урона»
+    opt battle.enemy.hp <= 0
+      Game -> Game: winBattle()
+      Game -> State: player.exp += enemy.exp
+      alt player.exp >= player.level * 50
+        Game -> State: level += 1, exp = 0,\nmaxHp += 10, strength += 2,\nhp = maxHp
+      end
+      Game -> State: battle = null
+      Game -> UI: renderHud()
+      Game -> UI: renderScene(battle.next = "treasure")
+      UI --> Player: Показать «Гоблин повержен!»\nи обновлённые характеристики
+      note over Game, UI: Бой завершён победой\n(playerTurn возвращается, enemyTurn не вызывается)
+    end
+  else Защищаться
+    Game -> State: log: «Вы поднимаете щит»
+  end
+
+  Game -> Game: enemyTurn()
+  Game -> State: dmg = enemy.damage\n(если defending, dmg = floor(dmg / 2))
+  Game -> State: player.hp = max(player.hp - dmg, 0)
+  Game -> UI: renderHud()
+
+  alt player.hp == 0
+    Game -> Game: loseBattle()
+    Game -> State: battle = null
+    Game -> UI: Показать «Игра окончена»\nи кнопку «Начать заново»
+    UI --> Player: Экран поражения
+    note over Game, UI: Бой завершён поражением
+  else Игрок жив
+    Game -> UI: renderBattle()
+    UI --> Player: Обновить HP врага и журнал боя
+  end
+end
+@enduml

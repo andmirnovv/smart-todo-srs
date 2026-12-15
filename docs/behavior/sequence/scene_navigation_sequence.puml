@@ -1,0 +1,27 @@
+@startuml Scene_Navigation_Sequence
+title Сценарий 2: Выбор действия и переход между сценами
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "Игрок" as Player
+participant "Интерфейс\n(index.html, DOM)" as UI
+participant "Игровая логика\n(script.js)" as Game
+database "Данные\n(scenes, ENEMIES)" as Data
+
+Player -> UI: Нажимает кнопку действия\n(например, «Спуститься по лестнице»)
+UI -> Game: onAction(action)
+
+alt action.battle задан (например, «Сразиться с гоблином»)
+  Game -> Game: startBattle(action)
+  note right: Дальше выполняется\nсценарий 3 «Пошаговый бой»
+else Обычный переход
+  Game -> Data: scenes[action.next]
+  Data --> Game: {text, actions[]}
+  Game -> UI: renderScene(action.next)
+  loop Для каждого действия сцены
+    Game -> UI: Создать кнопку\n«N. текст действия»
+  end
+  UI --> Player: Показать описание новой локации\nи список доступных действий
+end
+@enduml

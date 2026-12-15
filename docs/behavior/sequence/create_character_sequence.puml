@@ -1,0 +1,37 @@
+@startuml Create_Character_Sequence
+title Сценарий 1: Создание персонажа
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "Игрок" as Player
+participant "Интерфейс\n(index.html, DOM)" as UI
+participant "Игровая логика\n(script.js)" as Game
+database "Данные\n(CLASSES, player)" as Data
+
+Player -> UI: Открывает index.html
+UI -> Game: DOMContentLoaded
+Game -> UI: renderCreation()\n(поле имени, список классов, кнопка)
+UI --> Player: Показать форму\n«Создание персонажа»
+
+Player -> UI: Вводит имя, выбирает класс,\nнажимает «Создать»
+UI -> Game: onCreateClick()
+Game -> UI: Прочитать nameInput.value.trim()\nи classSelect.value
+UI --> Game: name, classKey
+
+alt Имя пустое
+  Game -> UI: error.textContent =\n"Введите имя персонажа!"
+  UI --> Player: Показать ошибку валидации
+else Имя введено
+  Game -> Data: CLASSES[classKey]
+  Data --> Game: {title, hp, strength, agility}
+  Game -> Game: createCharacter(name, classKey)
+  Game -> Data: player = {name, classTitle, hp, maxHp,\nstrength, agility, level: 1, exp: 0, inventory: []}
+  Game -> UI: renderHud()
+  UI --> Player: Показать имя, класс, уровень,\nHP, силу и ловкость
+  Game -> UI: Вывести «Персонаж создан!»
+  Game -> Game: dispatchEvent("character-created")
+  Game -> UI: renderScene("start")
+  UI --> Player: Показать стартовую сцену\nи кнопки действий
+end
+@enduml
