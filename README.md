@@ -27,3 +27,14 @@
 - [Техническое задание](../../wiki/Техническое-задание)
 - [План проекта](../../wiki/План-проекта)
 - [Процесс разработки](../../wiki/Процесс-разработки)
+
+## База данных
+
+Схема реляционной БД (SQLite, 3NF) описана в папке `database/`:
+
+- `database/schema.sql` — создание таблиц и индексов
+- `database/seed_data.sql` — тестовые данные
+- `database/normalization.md` — описание нормализации
+- `docs/database/er_diagram.png` — ER-диаграмма
+
+![ER-диаграмма](docs/database/er_diagram.png)
