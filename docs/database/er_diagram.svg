@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1530" height="1180" viewBox="0 0 1530 1180" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1530" height="1180" fill="#ffffff"/>
+<text x="20" y="26" font-size="20" font-weight="bold" fill="#222">ER-диаграмма БД: текстовая RPG «Хроники подземелья»</text>
+<line x1="280" y1="345" x2="430" y2="345" stroke="#444" stroke-width="1.5"/>
+<text x="302" y="339" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="408" y="339" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">N</text>
+<rect x="327" y="336" width="56" height="16" fill="#fff"/>
+<text x="355" y="349" font-size="12" fill="#333" text-anchor="middle">создаёт</text>
+<line x1="560.0" y1="180" x2="560.0" y2="300" stroke="#444" stroke-width="1.5"/>
+<text x="560" y="196" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="560" y="272" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">N</text>
+<rect x="502" y="231" width="117" height="16" fill="#fff"/>
+<text x="560" y="244" font-size="12" fill="#333" text-anchor="middle">определяет класс</text>
+<line x1="840" y1="345" x2="690" y2="345" stroke="#444" stroke-width="1.5"/>
+<text x="818" y="339" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="712" y="339" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">N</text>
+<rect x="717" y="336" width="96" height="16" fill="#fff"/>
+<text x="765" y="349" font-size="12" fill="#333" text-anchor="middle">текущая сцена</text>
+<line x1="490" y1="594" x2="150.0" y2="680" stroke="#444" stroke-width="1.5"/>
+<text x="469" y="593" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="171" y="669" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">N</text>
+<rect x="268" y="628" width="103" height="16" fill="#fff"/>
+<text x="320" y="641" font-size="12" fill="#333" text-anchor="middle">имеет предметы</text>
+<line x1="430" y1="990" x2="150.0" y2="776" stroke="#444" stroke-width="1.5"/>
+<text x="413" y="971" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="167" y="783" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">N</text>
+<rect x="245" y="874" width="90" height="16" fill="#fff"/>
+<text x="290" y="887" font-size="12" fill="#333" text-anchor="middle">в инвентарях</text>
+<line x1="690" y1="975" x2="840" y2="975" stroke="#444" stroke-width="1.5"/>
+<text x="712" y="969" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="818" y="969" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">N</text>
+<rect x="713" y="966" width="103" height="16" fill="#fff"/>
+<text x="765" y="979" font-size="12" fill="#333" text-anchor="middle">лежит в сценах</text>
+<line x1="970" y1="396" x2="970" y2="940" stroke="#444" stroke-width="1.5"/>
+<text x="970" y="412" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="970" y="912" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">N</text>
+<rect x="908" y="551" width="124" height="16" fill="#fff"/>
+<text x="970" y="564" font-size="12" fill="#333" text-anchor="middle">содержит предметы</text>
+<line x1="1100" y1="345" x2="1250" y2="345" stroke="#444" stroke-width="1.5"/>
+<text x="1122" y="339" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="1228" y="339" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">N</text>
+<rect x="1144" y="336" width="62" height="16" fill="#fff"/>
+<text x="1175" y="349" font-size="12" fill="#333" text-anchor="middle">содержит</text>
+<line x1="1380.0" y1="440" x2="1380.0" y2="680" stroke="#444" stroke-width="1.5"/>
+<text x="1380" y="456" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="1380" y="652" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">N</text>
+<rect x="1298" y="551" width="164" height="16" fill="#fff"/>
+<text x="1380" y="564" font-size="12" fill="#333" text-anchor="middle">запускает бой (необяз.)</text>
+<line x1="630" y1="594" x2="630" y2="680" stroke="#444" stroke-width="1.5"/>
+<text x="630" y="610" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="630" y="652" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">N</text>
+<rect x="572" y="628" width="117" height="16" fill="#fff"/>
+<text x="630" y="641" font-size="12" fill="#333" text-anchor="middle">участвует в боях</text>
+<line x1="1250" y1="750" x2="690" y2="750" stroke="#444" stroke-width="1.5"/>
+<text x="1228" y="744" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="712" y="744" font-size="14" font-weight="bold" fill="#c0392b" text-anchor="middle">N</text>
+<rect x="1052" y="741" width="117" height="16" fill="#fff"/>
+<text x="1110" y="754" font-size="12" fill="#333" text-anchor="middle">участвует в боях</text>
+<path d="M 1380 300 C 1380 230, 970 230, 970 300" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="1080" y="224" width="190" height="16" fill="#fff"/><text x="1175" y="237" font-size="12" fill="#333" text-anchor="middle">ведёт в сцену (next_scene_id)</text>
+<text x="956" y="290" font-size="14" font-weight="bold" fill="#c0392b">1</text><text x="1386" y="290" font-size="14" font-weight="bold" fill="#c0392b">N</text>
+<rect x="20" y="300" width="260" height="118" rx="6" fill="#eaf3fb" stroke="#2c3e50" stroke-width="1.5"/>
+<rect x="20" y="300" width="260" height="28" rx="6" fill="#2c3e50"/><rect x="20" y="316" width="260" height="12" fill="#2c3e50"/>
+<text x="150.0" y="319" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Users</text>
+<text x="30" y="345" font-size="12" fill="#222">● user_id : INTEGER «PK»</text>
+<text x="30" y="367" font-size="12" fill="#222">   username : TEXT</text>
+<text x="30" y="389" font-size="12" fill="#222">   email : TEXT</text>
+<text x="30" y="411" font-size="12" fill="#222">   created_at : TEXT</text>
+<rect x="430" y="40" width="260" height="140" rx="6" fill="#eaf3fb" stroke="#2c3e50" stroke-width="1.5"/>
+<rect x="430" y="40" width="260" height="28" rx="6" fill="#2c3e50"/><rect x="430" y="56" width="260" height="12" fill="#2c3e50"/>
+<text x="560.0" y="59" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Character_Classes</text>
+<text x="440" y="85" font-size="12" fill="#222">● class_id : INTEGER «PK»</text>
+<text x="440" y="107" font-size="12" fill="#222">   name : TEXT</text>
+<text x="440" y="129" font-size="12" fill="#222">   base_hp : INTEGER</text>
+<text x="440" y="151" font-size="12" fill="#222">   base_strength : INTEGER</text>
+<text x="440" y="173" font-size="12" fill="#222">   base_agility : INTEGER</text>
+<rect x="430" y="300" width="260" height="294" rx="6" fill="#eaf3fb" stroke="#2c3e50" stroke-width="1.5"/>
+<rect x="430" y="300" width="260" height="28" rx="6" fill="#2c3e50"/><rect x="430" y="316" width="260" height="12" fill="#2c3e50"/>
+<text x="560.0" y="319" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Characters</text>
+<text x="440" y="345" font-size="12" fill="#222">● character_id : INTEGER «PK»</text>
+<text x="440" y="367" font-size="12" fill="#222">   name : TEXT</text>
+<text x="440" y="389" font-size="12" fill="#222">   level : INTEGER</text>
+<text x="440" y="411" font-size="12" fill="#222">   exp : INTEGER</text>
+<text x="440" y="433" font-size="12" fill="#222">   hp : INTEGER</text>
+<text x="440" y="455" font-size="12" fill="#222">   max_hp : INTEGER</text>
+<text x="440" y="477" font-size="12" fill="#222">   strength : INTEGER</text>
+<text x="440" y="499" font-size="12" fill="#222">   agility : INTEGER</text>
+<text x="440" y="521" font-size="12" fill="#222">   created_at : TEXT</text>
+<text x="440" y="543" font-size="12" fill="#222">○ user_id : INTEGER «FK»</text>
+<text x="440" y="565" font-size="12" fill="#222">○ class_id : INTEGER «FK»</text>
+<text x="440" y="587" font-size="12" fill="#222">○ current_scene_id : INTEGER «FK»</text>
+<rect x="840" y="300" width="260" height="96" rx="6" fill="#eaf3fb" stroke="#2c3e50" stroke-width="1.5"/>
+<rect x="840" y="300" width="260" height="28" rx="6" fill="#2c3e50"/><rect x="840" y="316" width="260" height="12" fill="#2c3e50"/>
+<text x="970.0" y="319" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Scenes</text>
+<text x="850" y="345" font-size="12" fill="#222">● scene_id : INTEGER «PK»</text>
+<text x="850" y="367" font-size="12" fill="#222">   code : TEXT</text>
+<text x="850" y="389" font-size="12" fill="#222">   description : TEXT</text>
+<rect x="1250" y="300" width="260" height="140" rx="6" fill="#eaf3fb" stroke="#2c3e50" stroke-width="1.5"/>
+<rect x="1250" y="300" width="260" height="28" rx="6" fill="#2c3e50"/><rect x="1250" y="316" width="260" height="12" fill="#2c3e50"/>
+<text x="1380.0" y="319" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Scene_Actions</text>
+<text x="1260" y="345" font-size="12" fill="#222">● action_id : INTEGER «PK»</text>
+<text x="1260" y="367" font-size="12" fill="#222">○ scene_id : INTEGER «FK»</text>
+<text x="1260" y="389" font-size="12" fill="#222">   text : TEXT</text>
+<text x="1260" y="411" font-size="12" fill="#222">○ next_scene_id : INTEGER «FK»</text>
+<text x="1260" y="433" font-size="12" fill="#222">○ enemy_id : INTEGER «FK»</text>
+<rect x="20" y="680" width="260" height="96" rx="6" fill="#fdf2e0" stroke="#2c3e50" stroke-width="1.5"/>
+<rect x="20" y="680" width="260" height="28" rx="6" fill="#2c3e50"/><rect x="20" y="696" width="260" height="12" fill="#2c3e50"/>
+<text x="150.0" y="699" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Character_Items</text>
+<text x="30" y="725" font-size="12" fill="#222">● character_id : INTEGER «PK,FK»</text>
+<text x="30" y="747" font-size="12" fill="#222">● item_id : INTEGER «PK,FK»</text>
+<text x="30" y="769" font-size="12" fill="#222">   quantity : INTEGER</text>
+<rect x="430" y="680" width="260" height="162" rx="6" fill="#eaf3fb" stroke="#2c3e50" stroke-width="1.5"/>
+<rect x="430" y="680" width="260" height="28" rx="6" fill="#2c3e50"/><rect x="430" y="696" width="260" height="12" fill="#2c3e50"/>
+<text x="560.0" y="699" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Battles</text>
+<text x="440" y="725" font-size="12" fill="#222">● battle_id : INTEGER «PK»</text>
+<text x="440" y="747" font-size="12" fill="#222">○ character_id : INTEGER «FK»</text>
+<text x="440" y="769" font-size="12" fill="#222">○ enemy_id : INTEGER «FK»</text>
+<text x="440" y="791" font-size="12" fill="#222">   result : TEXT</text>
+<text x="440" y="813" font-size="12" fill="#222">   exp_gained : INTEGER</text>
+<text x="440" y="835" font-size="12" fill="#222">   started_at : TEXT</text>
+<rect x="1250" y="680" width="260" height="140" rx="6" fill="#eaf3fb" stroke="#2c3e50" stroke-width="1.5"/>
+<rect x="1250" y="680" width="260" height="28" rx="6" fill="#2c3e50"/><rect x="1250" y="696" width="260" height="12" fill="#2c3e50"/>
+<text x="1380.0" y="699" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Enemies</text>
+<text x="1260" y="725" font-size="12" fill="#222">● enemy_id : INTEGER «PK»</text>
+<text x="1260" y="747" font-size="12" fill="#222">   name : TEXT</text>
+<text x="1260" y="769" font-size="12" fill="#222">   hp : INTEGER</text>
+<text x="1260" y="791" font-size="12" fill="#222">   damage : INTEGER</text>
+<text x="1260" y="813" font-size="12" fill="#222">   exp_reward : INTEGER</text>
+<rect x="430" y="940" width="260" height="140" rx="6" fill="#eaf3fb" stroke="#2c3e50" stroke-width="1.5"/>
+<rect x="430" y="940" width="260" height="28" rx="6" fill="#2c3e50"/><rect x="430" y="956" width="260" height="12" fill="#2c3e50"/>
+<text x="560.0" y="959" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Items</text>
+<text x="440" y="985" font-size="12" fill="#222">● item_id : INTEGER «PK»</text>
+<text x="440" y="1007" font-size="12" fill="#222">   name : TEXT</text>
+<text x="440" y="1029" font-size="12" fill="#222">   description : TEXT</text>
+<text x="440" y="1051" font-size="12" fill="#222">   item_type : TEXT</text>
+<text x="440" y="1073" font-size="12" fill="#222">   effect_value : INTEGER</text>
+<rect x="840" y="940" width="260" height="74" rx="6" fill="#fdf2e0" stroke="#2c3e50" stroke-width="1.5"/>
+<rect x="840" y="940" width="260" height="28" rx="6" fill="#2c3e50"/><rect x="840" y="956" width="260" height="12" fill="#2c3e50"/>
+<text x="970.0" y="959" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">Scene_Items</text>
+<text x="850" y="985" font-size="12" fill="#222">● scene_id : INTEGER «PK,FK»</text>
+<text x="850" y="1007" font-size="12" fill="#222">● item_id : INTEGER «PK,FK»</text>
+<rect x="20" y="1120" width="520" height="44" rx="6" fill="#fff" stroke="#999"/>
+<text x="32" y="1138" font-size="12" fill="#222">● PK — первичный ключ   ○ FK — внешний ключ   1 — «один»   N — «много»</text>
+<text x="32" y="1155" font-size="12" fill="#222">Оранжевые таблицы — связующие для отношений «многие-ко-многим»</text>
+</svg>
